@@ -103,6 +103,10 @@ a.rk:hover{border-color:var(--sub)}
 .opt .go:hover{text-decoration:underline}
 .flightinfo{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--sub);margin-bottom:10px}
 .flightinfo b{color:var(--ink)}
+.og{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--sub)}
+.og:first-child{margin-top:0}
+.opt.off{opacity:.55}
+.opt .was{display:block;font-size:12px;color:var(--muted);text-decoration:line-through}
 
 .ledger{width:100%;border-collapse:collapse;font-size:14px}
 .ledger td{padding:10px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
@@ -225,7 +229,7 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
       <div><dt>1인 예산</dt><dd>200만 원</dd></div>
     </dl>
     <div class="chips" aria-label="조건">
-      <span class="chip on">직항</span><span class="chip on">노쇼핑</span><span class="chip on">노팁</span><span class="chip on">자유일정 우선</span>
+      <span class="chip on">직항·1회 경유</span><span class="chip on">노쇼핑</span><span class="chip on">노팁</span><span class="chip on">자유일정 우선</span>
     </div>
   </div>
 </div>
@@ -257,7 +261,7 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
         <tr><th scope="row">1인 부담액</th><td class="win num" data-col="자유여행" id="cmp-diy-pp"></td><td class="num" data-col="4인 단독">429만 원</td><td class="num" data-col="단체 노팁">379만 원</td><td class="num" data-col="단체 일반">344만~443.4만 원<br><span class="small muted">팁 포함</span></td></tr>
         <tr><th scope="row">4인 합계</th><td class="win num" data-col="자유여행" id="cmp-diy-total"></td><td class="num" data-col="4인 단독">1,716만 원</td><td class="num" data-col="단체 노팁">1,516만 원</td><td class="num" data-col="단체 일반">1,376만~1,774만 원</td></tr>
         <tr><th scope="row">일정</th><td class="win" data-col="자유여행">12/27–1/2, 7일</td><td data-col="4인 단독">12/29–1/4, 7일 <span class="lb lb-warn">하루 초과</span></td><td data-col="단체 노팁">12/24–1/1, 9일</td><td data-col="단체 일반">12/24 또는 12/26 출발, 9일</td></tr>
-        <tr><th scope="row">항공</th><td class="win" data-col="자유여행">대한항공 직항 왕복</td><td data-col="4인 단독">아시아나 직항</td><td data-col="단체 노팁">단체 항공</td><td data-col="단체 일반">대한항공 단체 항공</td></tr>
+        <tr><th scope="row">항공</th><td class="win" data-col="자유여행" id="cmp-diy-flight">대한항공 직항 왕복</td><td data-col="4인 단독">아시아나 직항</td><td data-col="단체 노팁">단체 항공</td><td data-col="단체 일반">대한항공 단체 항공</td></tr>
         <tr><th scope="row">쇼핑 · 팁</th><td class="win" data-col="자유여행"><span class="lbs"><span class="lb lb-ok">쇼핑 없음</span><span class="lb lb-ok">팁 없음</span></span></td><td class="win" data-col="4인 단독"><span class="lbs"><span class="lb lb-ok">노쇼핑</span><span class="lb lb-ok">노팁</span></span></td><td data-col="단체 노팁"><span class="lbs"><span class="lb lb-bad">쇼핑 3회</span><span class="lb lb-ok">노팁</span></span></td><td data-col="단체 일반"><span class="lbs"><span class="lb lb-bad">쇼핑 3~4회</span><span class="lb lb-bad">팁 €90~100</span></span></td></tr>
         <tr><th scope="row">객실</th><td class="win" data-col="자유여행" id="cmp-diy-room"></td><td data-col="4인 단독">2인 1실 × 2</td><td data-col="단체 노팁">2인 1실 × 2</td><td data-col="단체 일반">2인 1실 × 2</td></tr>
         <tr><th scope="row">포함 사항</th><td data-col="자유여행">항공, 숙소 (교통·입장·식비는 견적에 따로 포함)</td><td data-col="4인 단독">항공, 호텔, 공항 픽업, 프라하 가이드 투어</td><td data-col="단체 노팁">항공, 호텔, 식사 대부분, 버스, 가이드</td><td data-col="단체 일반">항공, 호텔, 식사 대부분, 버스, 가이드</td></tr>
@@ -269,25 +273,24 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
   <section id="diy" data-tab="diy" aria-labelledby="h-diy">
     <div class="sec-head"><h2 id="h-diy">자유여행 견적</h2><p>항공·숙소를 고르면 총액이 바로 바뀌어요</p></div>
 
-    <h3 style="margin-top:0">① 항공권 · 대한항공 직항 왕복</h3>
-    <div class="flightinfo">
-      <span><b>가는 편</b> 12/27(일) 10:50 인천 → 16:20 프라하</span>
-      <span><b>오는 편</b> 1/1(금) 18:30 프라하 → 1/2(토) 13:50 인천</span>
-      <span>위탁 수하물 23kg 포함</span>
-    </div>
-    <div class="opts" id="flight-opts" role="radiogroup" aria-label="항공 운임"></div>
+    <h3 style="margin-top:0">① 항공권 · 인천 ↔ 프라하 왕복</h3>
+    <div class="flightinfo" id="flight-info"></div>
+    <div class="opts" id="flight-opts" role="radiogroup" aria-label="항공편과 운임"></div>
 
-    <h3>② 숙소 · 프라하 5박 (12/27–1/1, 4인 1실)</h3>
+    <h3>② 예약 방법</h3>
+    <div class="opts" id="book-opts" role="radiogroup" aria-label="예약 방법"></div>
+
+    <h3>③ 숙소 · 프라하 5박 (12/27–1/1, 4인 1실)</h3>
     <div class="opts" id="hotel-opts" role="radiogroup" aria-label="숙소"></div>
 
-    <h3>③ 현지 교통 · 입장권 (공식 요금 × 4명)</h3>
+    <h3>④ 현지 교통 · 입장권 (공식 요금 × 4명)</h3>
     <table class="ledger" id="local-ledger"></table>
 
     <div class="total" aria-live="polite">
       <span class="k">4인 합계<small id="total-break"></small></span>
       <span class="v num"><span id="total-4"></span><small id="total-1"></small></span>
     </div>
-    <p class="notice">트립닷컴 가격은 2026.12.17 조회 기준이며 수시로 바뀌어요. 이 날짜 인천–프라하 직항은 대한항공 1편뿐이라, 운임 종류(환불·변경 조건)로 고르게 했어요. 숙소 가격은 세금·서비스비 포함 총액이고, 프라하 숙박세는 현장에서 따로 받을 수 있어요.</p>
+    <p class="notice">트립닷컴 가격은 2026.12.17 조회 기준이며 수시로 바뀌어요. 이 날짜 인천–프라하 직항은 대한항공 1편뿐이고, 트리니티항공(구 티웨이) 프라하 노선은 2027년 여름 취항 예정이라 아직 없어요. 묶음가는 트립닷컴 ‘항공+호텔’ 검색(4인 1실) 결과의 1인 가격이에요. 에어프랑스/KLM 위탁 수하물 운임의 묶음가는 묶음 화면에서 고를 수 없어서, 따로 예약할 때의 수하물 차액(1인 122,300원)을 더한 추정치예요. 묶음 예약은 숙박세(5박 약 6만 원)를 호텔에서 따로 내고, 이 금액도 합계에 넣었어요.</p>
   </section>
 
   <section id="packages" data-tab="packages" aria-labelledby="h-packages">
@@ -307,8 +310,8 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
     <div class="sec-head"><h2 id="h-plan">일정 (무료 명소 위주)</h2><p><span class="lb lb-ok">무료</span> <span class="lb lb-sale">미리 예매</span> <span class="lb lb-warn">현장 구매</span></p></div>
     <ol class="days">
       <li class="day"><div class="d">D1<span>12/27 일</span></div><ul>
-        <li><span class="lb lb-line">이동</span>16:20 프라하 도착 → 59번 버스 + 지하철 (90분권 46코루나)</li>
-        <li><span class="lb lb-ok">무료</span>구시가 크리스마스 마켓, 트리 점등</li></ul></li>
+        <li><span class="lb lb-line">이동</span><span id="plan-arr">16:20 프라하 도착</span> → 59번 버스 + 지하철 (90분권 46코루나)</li>
+        <li id="plan-d1"><span class="lb lb-ok">무료</span>구시가 크리스마스 마켓, 트리 점등</li></ul></li>
       <li class="day"><div class="d">D2<span>12/28 월</span></div><ul>
         <li><span class="lb lb-sale">앱</span>72시간권 시작 (<a href="https://pidlitacka.cz/en" target="_blank" rel="noopener">PID Lítačka</a> 340코루나)</li>
         <li><span class="lb lb-ok">무료</span>구시가 광장, 천문시계, 틴 성당</li>
@@ -326,16 +329,16 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
         <li><span class="lb lb-ok">무료</span>비셰흐라드 성벽, 리에그로비 공원</li>
         <li><span class="lb lb-ok">무료</span>밤 새해 카운트다운</li></ul></li>
       <li class="day"><div class="d">D6<span>1/1 금</span></div><ul>
-        <li><span class="lb lb-line">이동</span>공항 이동 (90분권 46코루나) → 18:30 대한항공 직항</li></ul></li>
+        <li><span class="lb lb-line">이동</span>공항 이동 (90분권 46코루나) → <span id="plan-dep">18:30 대한항공 직항</span></li></ul></li>
       <li class="day"><div class="d">D7<span>1/2 토</span></div><ul>
-        <li><span class="lb lb-line">도착</span>13:50 인천 도착</li></ul></li>
+        <li><span class="lb lb-line">도착</span><span id="plan-home">13:50 인천 도착</span></li></ul></li>
     </ol>
 
     <h3 id="booking">예매 체크리스트</h3>
     <div class="progress" aria-live="polite"><span id="prog-text">0 / 7 완료</span><div class="gauge"><b id="prog-fill" style="--w:0%"></b></div></div>
     <ul class="checks" id="checks">
-      <li class="check"><input type="checkbox" id="c1" data-key="flight"><label for="c1"><span class="what">항공권 4장 (대한항공 직항)</span><br><span class="how"><a id="chk-flight" href="#" target="_blank" rel="noopener">트립닷컴 직항 검색</a> · 4명 같이 예약</span></label><span class="lb lb-sale">가장 먼저</span></li>
-      <li class="check"><input type="checkbox" id="c2" data-key="stay"><label for="c2"><span class="what">숙소 5박</span><br><span class="how"><a id="chk-hotel" href="#" target="_blank" rel="noopener">선택한 숙소 예약 페이지</a> · 침대 4개인지 확인</span></label><span class="lb lb-sale">항공 직후</span></li>
+      <li class="check"><input type="checkbox" id="c1" data-key="flight"><label for="c1"><span class="what" id="chk-flight-what">항공권 4장 (대한항공 직항)</span><br><span class="how"><a id="chk-flight" href="#" target="_blank" rel="noopener">트립닷컴 항공권 검색</a> · 4명 같이 예약</span></label><span class="lb lb-sale">가장 먼저</span></li>
+      <li class="check"><input type="checkbox" id="c2" data-key="stay"><label for="c2"><span class="what" id="chk-hotel-what">숙소 5박</span><br><span class="how"><a id="chk-hotel" href="#" target="_blank" rel="noopener">선택한 숙소 예약 페이지</a> · 침대 4개인지 확인</span></label><span class="lb lb-sale">항공 직후</span></li>
       <li class="check"><input type="checkbox" id="c3" data-key="bus"><label for="c3"><span class="what">체스키크룸로프 왕복 버스</span><br><span class="how"><a href="https://regiojet.com/" target="_blank" rel="noopener">RegioJet</a> · <a href="https://www.flixbus.com/" target="_blank" rel="noopener">FlixBus</a> · 4명 같은 시간대</span></label><span class="lb lb-sale">미리</span></li>
       <li class="check"><input type="checkbox" id="c4" data-key="castle"><label for="c4"><span class="what">프라하성 내부 입장권</span><br><span class="how"><a href="https://www.hrad.cz/en/prague-castle-for-visitors/tickets" target="_blank" rel="noopener">공식 사이트 hrad.cz</a></span></label><span class="lb lb-warn">권장</span></li>
       <li class="check"><input type="checkbox" id="c5" data-key="tower"><label for="c5"><span class="what">구시청사 탑</span><br><span class="how"><a href="https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock-staromestska-radnice-s-orlojem/" target="_blank" rel="noopener">prague.eu 공식 예매</a></span></label><span class="lb lb-warn">권장</span></li>
@@ -353,21 +356,36 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
   const CZK = 61, EUR = 1500, PAX = 4;
   const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
   const man = n => (Math.round(n / 1000) / 10).toLocaleString('ko-KR') + '만 원';
-  const FLIGHT_URL = 'https://kr.trip.com/flights/showfarefirst?dcity=sel&acity=prg&ddate=2026-12-27&rdate=2027-01-01&triptype=rt&class=y&quantity=4&locale=ko-KR&curr=KRW&nonstoponly=on';
+  const TRIP_FLIGHTS = 'https://kr.trip.com/flights/showfarefirst?dcity=sel&acity=prg&ddate=2026-12-27&rdate=2027-01-01&triptype=rt&class=y&quantity=4&locale=ko-KR&curr=KRW';
+  const BUNDLE_URL = 'https://kr.trip.com/packages/list?adult=4&child=0&infants=0&aCityCode=PRG&dCityCode=SEL&tripWay=round-trip&classType=ys&dDate=2026-12-27&rDate=2027-01-01&hCity=1288&iDate=2026-12-27&oDate=2027-01-01&room=1&isOversea=true&locale=ko-KR&curr=KRW';
   const hotelUrl = id => `https://kr.trip.com/hotels/detail/?cityId=1288&hotelId=${id}&checkIn=2026-12-27&checkOut=2027-01-01&adult=4&children=0&crn=1&curr=KRW&locale=ko-KR`;
 
+  const ROUTES = {
+    afkl: null,
+    ke:{ label: '대한항공 직항', short: '대한항공 직항', direct: true, url: TRIP_FLIGHTS + '&nonstoponly=on',
+      info: ['<b>가는 편</b> 12/27(일) 10:50 인천 → 16:20 프라하 (13시간 30분)', '<b>오는 편</b> 1/1(금) 18:30 프라하 → 1/2(토) 13:50 인천'],
+      arr: '16:20 프라하 도착', d1: '구시가 크리스마스 마켓, 트리 점등', dep: '18:30 대한항공 직항', home: '13:50 인천 도착' },
+    afkl: { label: '에어프랑스 · KLM 1회 경유 (가장 저렴)', short: '에어프랑스/KLM 1회 경유', direct: false, url: TRIP_FLIGHTS,
+      info: ['<b>가는 편</b> 12/27(일) 13:20 인천 → 파리 환승 1시간 10분(터미널 이동) → 22:40 프라하', '<b>오는 편</b> 1/1(금) 18:30 프라하 → 암스테르담 환승 55분 → 1/2(토) 16:55 인천', '환승 시간이 짧은 편 · 한 장짜리 항공권이라 연착 시 항공사가 다음 편으로 바꿔 줘요'],
+      arr: '22:40 프라하 도착', d1: '늦게 도착 · 숙소로 바로 이동', dep: '18:30 KLM (암스테르담 경유)', home: '16:55 인천 도착' },
+  };
+  // pp: per person, booked alone. bundle: change vs the 대한항공 basic fare inside 트립닷컴 항공+호텔 (null = not offered there)
   const FLIGHTS = [
-    { id: 'basic',  name: '일반석 기본 운임',       pp: 2144800, note: '구매 후 24시간 이내 무료 취소 · 변경 수수료 10만 원부터' },
-    { id: 'flex',   name: '기본 운임 + 트립플렉스', pp: 2289100, note: '무료 취소·변경 (1인 +144,300원)' },
-    { id: 'refund', name: '일반석 환불 가능 운임',  pp: 2323000, note: '12/18 08:29까지 무료 취소 · 무료 변경 · 4석 남음' },
+    { id: 'basic',  route: 'ke',   name: '대한항공 · 일반석 기본 운임', pp: 2144800, bundle: 0,        note: '위탁 23kg · 24시간 이내 무료 취소 · 변경 수수료 10만 원부터' },
+    { id: 'flex',   route: 'ke',   name: '대한항공 · 기본 운임 + 트립플렉스', pp: 2289100, bundle: null, note: '위탁 23kg · 무료 취소·변경 (1인 +144,300원)' },
+    { id: 'refund', route: 'ke',   name: '대한항공 · 환불 가능 운임', pp: 2323000, bundle: null,     note: '위탁 23kg · 12/18 08:29까지 무료 취소 · 무료 변경 · 4석 남음' },
+    { id: 'akl',    route: 'afkl', name: '에어프랑스/KLM · 수하물 미포함', pp: 986000, bundle: -1172700, note: '기내 수하물만 · 24시간 이내 무료 취소 · 변경 수수료 40만 원부터' },
+    { id: 'aklbag', route: 'afkl', name: '에어프랑스/KLM · 위탁 23kg 포함', pp: 1108300, bundle: -1050400, est: true, note: '위탁 23kg 1개 · 24시간 이내 무료 취소 · 변경 수수료 있음' },
+    { id: 'aklflx', route: 'afkl', name: '에어프랑스/KLM · 23kg + 무료 변경', pp: 1377300, bundle: null,  note: '위탁 23kg · 무료 변경 · 좌석 지정 가능' },
   ];
+  // bundle: 1인 항공(대한항공 기본)+호텔 묶음가, tax: 현장 결제 숙박세(4인 5박 합계)
   const HOTELS = [
-    { id: 7195116,  name: 'Royal Prague City Apartments',   area: '말라스트라나 · 평점 8.9', room: '패밀리 스튜디오 · 퀸 2 또는 싱글 4', total: 2498234, tags: ['중심가 도보'] },
-    { id: 14201528, name: 'Rehorova Apartments',            area: '지슈코프(중앙역 근처) · 평점 8.8', room: '아파트 47㎡ · 침대 3 · 주방', total: 2563260, tags: ['무료 취소'] },
-    { id: 7774906,  name: 'Alveo Suites',                   area: '신시가 · 평점 8.4', room: '스위트 · 싱글 2 + 소파베드', total: 2645471, tags: [] },
-    { id: 10649391, name: 'Old Town – Aparthotel Michalska', area: '구시가 · 평점 8.0', room: '아파트 30㎡ · 침실 2 · 미니키친', total: 2998405, tags: ['구시가 중심'] },
-    { id: 2193074,  name: 'Hilton Prague Atrium',           area: '카를린 · 평점 8.8', room: '패밀리룸 · 킹 1 + 소파베드', total: 3029745, tags: ['조식 포함'] },
-    { id: 748356,   name: 'Hotel Atos',                     area: '말라스트라나 · 평점 8.5', room: '패밀리룸 · 싱글 4', total: 3396737, tags: ['조식 포함'] },
+    { id: 7195116,  name: 'Royal Prague City Apartments',   area: '말라스트라나 · 평점 8.9', room: '패밀리 스튜디오 · 퀸 2 또는 싱글 4', total: 2498234, bundle: 2761275, tax: 57560, tags: ['중심가 도보'] },
+    { id: 14201528, name: 'Rehorova Apartments',            area: '지슈코프(중앙역 근처) · 평점 8.8', room: '아파트 47㎡ · 침대 3 · 주방', total: 2563260, bundle: 2717350, tax: 59285, tags: ['무료 취소'] },
+    { id: 7774906,  name: 'Alveo Suites',                   area: '신시가 · 평점 8.4', room: '스위트 · 싱글 2 + 소파베드', total: 2645471, bundle: 2771900, tax: 57560, tags: [] },
+    { id: 10649391, name: 'Old Town – Aparthotel Michalska', area: '구시가 · 평점 8.0', room: '아파트 30㎡ · 침실 2 · 미니키친', total: 2998405, bundle: 2856625, tax: 59285, tags: ['구시가 중심'] },
+    { id: 2193074,  name: 'Hilton Prague Atrium',           area: '카를린 · 평점 8.8', room: '패밀리룸 · 킹 1 + 소파베드', total: 3029745, bundle: null, tax: 0, tags: ['조식 포함'] },
+    { id: 748356,   name: 'Hotel Atos',                     area: '말라스트라나 · 평점 8.5', room: '패밀리룸 · 싱글 4', total: 3396737, bundle: 2930625, tax: 59285, tags: ['조식 포함'] },
   ];
   // per-person prices in CZK (official 2026 price lists)
   const LOCAL = [
@@ -405,27 +423,45 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
   ];
   PACKAGES.forEach(p => p.total = p.price + p.feeEur * EUR);
 
-  const KEY = 'prague-2026-checklist', SEL = 'prague-2026-selection';
+  const KEY = 'prague-2026-checklist', SEL = 'prague-2026-selection-v2';
   const note = document.getElementById('save-note');
   const noSave = () => { note.textContent = '이 브라우저에서는 저장이 안 돼요. 새로고침하면 체크와 선택이 사라집니다.'; };
-  let sel = { flight: 'basic', hotel: HOTELS[0].id };
+  let sel = { flight: 'akl', hotel: 14201528, mode: 'bundle' };
   try { sel = Object.assign(sel, JSON.parse(localStorage.getItem(SEL) || '{}')); } catch { noSave(); }
-  if (!FLIGHTS.some(f => f.id === sel.flight)) sel.flight = 'basic';
-  if (!HOTELS.some(h => h.id === +sel.hotel)) sel.hotel = HOTELS[0].id;
+  if (!FLIGHTS.some(f => f.id === sel.flight)) sel.flight = 'akl';
+  if (!HOTELS.some(h => h.id === +sel.hotel)) sel.hotel = 14201528;
+  if (!['bundle', 'separate'].includes(sel.mode)) sel.mode = 'bundle';
   const saveSel = () => { try { localStorage.setItem(SEL, JSON.stringify(sel)); } catch { noSave(); } };
 
   const fo = document.getElementById('flight-opts');
-  fo.innerHTML = FLIGHTS.map(f => `
+  fo.innerHTML = Object.entries(ROUTES).map(([rid, r]) => `<p class="og">${r.label}</p>` + FLIGHTS.filter(f => f.route === rid).map(f => `
     <label class="opt"><input type="radio" name="flight" value="${f.id}" ${f.id === sel.flight ? 'checked' : ''}>
-      <span><span class="t">${f.name}</span><br><span class="d">${f.note}</span><br><a class="go" href="${FLIGHT_URL}" target="_blank" rel="noopener">트립닷컴에서 예약 ›</a></span>
-      <span class="p"><strong class="num">${won(f.pp)}</strong><span class="num">1인 · 4인 ${won(f.pp * PAX)}</span></span></label>`).join('');
+      <span><span class="t">${f.name}</span><br><span class="d">${f.note}</span>
+        <span class="lbs" style="margin-top:4px">${f.bundle === null ? '<span class="lb lb-line">묶음 예약 불가</span>' : `<span class="lb lb-blue">묶음 예약 가능${f.est ? ' (추정)' : ''}</span>`}</span>
+        <a class="go" href="${r.url}" target="_blank" rel="noopener">트립닷컴에서 보기 ›</a></span>
+      <span class="p"><strong class="num">${won(f.pp)}</strong><span class="num">1인 · 따로 예약 시</span></span></label>`).join('')).join('');
+  const bo = document.getElementById('book-opts');
+  bo.innerHTML = [['bundle', '항공 + 호텔 묶음 예약', '트립닷컴 ‘항공+호텔’에서 한 번에 결제 · 숙박세는 현장 결제'], ['separate', '항공권·숙소 따로 예약', '각각 결제 · 운임과 숙소를 자유롭게 조합']].map(([v, t, d]) => `
+    <label class="opt" data-mode="${v}"><input type="radio" name="mode" value="${v}" ${v === sel.mode ? 'checked' : ''}>
+      <span><span class="t">${t}</span><br><span class="d" data-d>${d}</span>${v === 'bundle' ? `<br><a class="go" href="${BUNDLE_URL}" target="_blank" rel="noopener">트립닷컴 항공+호텔에서 보기 ›</a>` : ''}</span>
+      <span class="p"><strong class="num" data-p></strong><span class="num" data-s></span></span></label>`).join('');
   const ho = document.getElementById('hotel-opts');
   ho.innerHTML = HOTELS.map(h => `
-    <label class="opt"><input type="radio" name="hotel" value="${h.id}" ${h.id === +sel.hotel ? 'checked' : ''}>
+    <label class="opt" data-hotel="${h.id}"><input type="radio" name="hotel" value="${h.id}" ${h.id === +sel.hotel ? 'checked' : ''}>
       <span><span class="t">${h.name}</span><br><span class="d">${h.area} · ${h.room}</span>
-        ${h.tags.length ? `<span class="lbs" style="margin-top:4px">${h.tags.map(t => `<span class="lb lb-ok">${t}</span>`).join('')}</span>` : ''}
+        <span class="lbs" style="margin-top:4px">${h.tags.map(t => `<span class="lb lb-ok">${t}</span>`).join('')}${h.bundle ? '' : '<span class="lb lb-line">묶음 상품 없음</span>'}</span>
         <a class="go" href="${hotelUrl(h.id)}" target="_blank" rel="noopener">트립닷컴에서 예약 ›</a></span>
-      <span class="p"><strong class="num">${won(h.total)}</strong><span class="num">5박 총액 · 1인 ${won(h.total / PAX)}</span></span></label>`).join('');
+      <span class="p"><strong class="num" data-p></strong><span class="num" data-s></span></span></label>`).join('');
+
+  // cost of one choice set; returns null when bundle is not offered
+  const quote = (f, h, mode) => {
+    if (mode === 'bundle') {
+      if (f.bundle === null || !h.bundle) return null;
+      const ft = (h.bundle + f.bundle) * PAX;
+      return { fh: ft, tax: h.tax, total: ft + h.tax };
+    }
+    return { fh: f.pp * PAX + h.total, tax: 0, total: f.pp * PAX + h.total };
+  };
 
   const localPP = LOCAL.reduce((s, l) => s + l.czk, 0) * CZK;
   const foodPP = FOOD_EUR_DAY * FOOD_DAYS * EUR;
@@ -455,19 +491,56 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
   }
 
   function recalc() {
-    const f = FLIGHTS.find(x => x.id === sel.flight), h = HOTELS.find(x => x.id === +sel.hotel);
-    const total = f.pp * PAX + h.total + (localPP + foodPP) * PAX, pp = total / PAX;
+    const f = FLIGHTS.find(x => x.id === sel.flight), h = HOTELS.find(x => x.id === +sel.hotel), r = ROUTES[f.route];
+    const bq = quote(f, h, 'bundle'), sq = quote(f, h, 'separate');
+    const mode = sel.mode === 'bundle' && bq ? 'bundle' : 'separate', q = mode === 'bundle' ? bq : sq;
+    const local4 = (localPP + foodPP) * PAX, total = q.total + local4, pp = total / PAX;
+
+    // booking-method cards
+    bo.querySelectorAll('.opt').forEach(el => {
+      const m = el.dataset.mode, x = m === 'bundle' ? bq : sq;
+      el.classList.toggle('off', !x);
+      el.querySelector('[data-p]').textContent = x ? won(x.total) : '선택 불가';
+      el.querySelector('[data-s]').textContent = x ? `항공+숙소 4인${x.tax ? ' · 숙박세 포함' : ''}` : '';
+      if (m === 'bundle') el.querySelector('[data-d]').textContent = !bq
+        ? (f.bundle === null ? `이 운임은 묶음 상품에 없어요 → 따로 예약으로 계산` : `${h.name}은 묶음 상품에 없어요 → 따로 예약으로 계산`)
+        : `따로 예약보다 4인 ${won(sq.total - bq.total)} 저렴 · 숙박세 ${won(bq.tax)} 현장 결제`;
+    });
+    // hotel cards: price shown in the current mode
+    ho.querySelectorAll('.opt').forEach(el => {
+      const hh = HOTELS.find(x => x.id === +el.dataset.hotel), b = mode === 'bundle' ? quote(f, hh, 'bundle') : null;
+      el.querySelector('[data-p]').textContent = b ? won(b.total / PAX) : won(hh.total);
+      el.querySelector('[data-s]').textContent = b ? `1인 항공+호텔 · 따로 ${won(quote(f, hh, 'separate').total / PAX)}` : `5박 총액 · 1인 ${won(hh.total / PAX)}`;
+    });
+
+    document.getElementById('flight-info').innerHTML = r.info.map(s => `<span>${s}</span>`).join('');
     document.getElementById('total-4').textContent = won(total);
     document.getElementById('total-1').textContent = '1인 ' + won(pp);
-    document.getElementById('total-break').textContent = `항공 ${man(f.pp * PAX)} + 숙소 ${man(h.total)} + 교통·입장 ${man(localPP * PAX)} + 식비 ${man(foodPP * PAX)}`;
+    document.getElementById('total-break').textContent = (mode === 'bundle'
+      ? `항공+호텔 묶음 ${man(q.fh)} + 숙박세 ${man(q.tax)}`
+      : `항공 ${man(f.pp * PAX)} + 숙소 ${man(h.total)}`) + ` + 교통·입장 ${man(localPP * PAX)} + 식비 ${man(foodPP * PAX)}`;
     document.getElementById('cmp-diy-pp').textContent = man(pp);
     document.getElementById('cmp-diy-total').textContent = man(total);
     document.getElementById('cmp-diy-room').textContent = `4인 1실 · ${h.name}`;
-    document.getElementById('chk-flight').href = FLIGHT_URL;
-    document.getElementById('chk-hotel').href = hotelUrl(h.id);
-    document.getElementById('chk-hotel').textContent = `${h.name} 예약 페이지`;
+    document.getElementById('cmp-diy-flight').textContent = r.direct ? '대한항공 직항 왕복' : '에어프랑스/KLM 1회 경유';
+    document.getElementById('plan-arr').textContent = r.arr;
+    document.getElementById('plan-d1').innerHTML = (r.direct ? '<span class="lb lb-ok">무료</span>' : '<span class="lb lb-line">이동</span>') + r.d1;
+    document.getElementById('plan-dep').textContent = r.dep;
+    document.getElementById('plan-home').textContent = r.home;
+    const cf = document.getElementById('chk-flight'), ch = document.getElementById('chk-hotel');
+    if (mode === 'bundle') {
+      document.getElementById('chk-flight-what').textContent = `항공+호텔 묶음 4인 (${r.short} + ${h.name})`;
+      cf.href = BUNDLE_URL; cf.textContent = '트립닷컴 항공+호텔 검색';
+      document.getElementById('chk-hotel-what').textContent = '숙소 확인 (묶음에 포함)';
+      ch.href = hotelUrl(h.id); ch.textContent = `${h.name} 정보`;
+    } else {
+      document.getElementById('chk-flight-what').textContent = `항공권 4장 (${r.short})`;
+      cf.href = r.url; cf.textContent = '트립닷컴 항공권 검색';
+      document.getElementById('chk-hotel-what').textContent = '숙소 5박';
+      ch.href = hotelUrl(h.id); ch.textContent = `${h.name} 예약 페이지`;
+    }
 
-    const rows = [{ nm: '직접 짜는 자유여행', meta: `대한항공 직항 · ${h.name} 5박`, pp, href: '#diy', labels: [['lb-ok','노쇼핑'],['lb-ok','노팁'],['lb-ok','직항']] }]
+    const rows = [{ nm: '직접 짜는 자유여행', meta: `${r.short} · ${h.name} 5박${mode === 'bundle' ? ' · 항공+호텔 묶음' : ''}`, pp, href: '#diy', labels: [['lb-ok','노쇼핑'],['lb-ok','노팁'], r.direct ? ['lb-ok','직항'] : ['lb-warn','1회 경유']] }]
       .concat(PACKAGES.map(p => ({ nm: p.title, meta: `${p.co.split(' · ')[0]} · ${p.info}`, pp: p.total, href: p.url, ext: true, labels: p.labels })))
       .sort((a, b) => a.pp - b.pp);
     const max = Math.max(...rows.map(r => r.pp));
@@ -481,8 +554,8 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
       </a>`).join('');
     const over = pp - 2000000;
     document.getElementById('budget-note').textContent = over > 0
-      ? `직항 조건이면 자유여행도 1인 예산 200만 원보다 약 ${man(over)} 더 들어요. 직항 항공권만 1인 214만 원 이상이에요.`
-      : '자유여행은 1인 예산 200만 원 안이에요.';
+      ? `지금 고른 조합은 1인 예산 200만 원보다 약 ${man(over)} 더 들어요.${r.direct ? ' 에어프랑스/KLM 1회 경유 + 항공+호텔 묶음으로 바꾸면 예산 근처로 내려가요.' : ''}`
+      : `지금 고른 조합(${r.short}${mode === 'bundle' ? ' · 항공+호텔 묶음' : ''})은 1인 예산 200만 원 안이에요.`;
   }
   document.getElementById('rank').addEventListener('click', e => {
     const a = e.target.closest('a[data-internal]');
@@ -490,6 +563,7 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
   });
   fo.addEventListener('change', e => { sel.flight = e.target.value; saveSel(); recalc(); });
   ho.addEventListener('change', e => { sel.hotel = +e.target.value; saveSel(); recalc(); });
+  bo.addEventListener('change', e => { sel.mode = e.target.value; saveSel(); recalc(); });
 
   function applyMode() {
     document.body.classList.toggle('paged', mq.matches);
