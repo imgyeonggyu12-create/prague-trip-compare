@@ -11,7 +11,7 @@
 :root{
   --bg:#f5f6f8; --white:#fff; --ink:#191f28; --sub:#4e5968; --muted:#8b95a1; --line:#e5e8eb; --line-2:#f2f4f6;
   --brand:#1f7a5a; --brand-soft:#e8f4ee; --brand-ink:#16654a;
-  --price:#191f28; --sale:#f04452; --sale-soft:#fdecee; --warn:#b4600b; --warn-soft:#fff4e5;
+  --sale:#f04452; --sale-soft:#fdecee; --warn:#b4600b; --warn-soft:#fff4e5;
   --blue:#3182f6; --blue-soft:#e8f3ff;
   --r:12px; --sans:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
@@ -26,18 +26,18 @@ button{font:inherit;color:inherit}
 .skip:focus{left:8px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
 
-/* ---------- Top bar + search summary ---------- */
 .gnb{background:var(--white);border-bottom:1px solid var(--line)}
 .gnb .wrap{display:flex;align-items:center;gap:14px;height:56px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;text-decoration:none}
 .logo i{width:26px;height:26px;border-radius:7px;background:var(--brand);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
 .gnb .crumb{color:var(--muted);font-size:14px}
 .gnb .stamp{margin-left:auto;font-size:12.5px;color:var(--muted)}
-
 .search{background:var(--white);padding:18px 0 20px;border-bottom:1px solid var(--line)}
 .search h1{font-size:22px;margin:0 0 12px;font-weight:800}
-.sbox{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.sbox{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;margin:0}
 .sbox div{padding:10px 16px;border-left:1px solid var(--line)}
 .sbox div:first-child{border-left:0}
 .sbox dt{font-size:12px;color:var(--muted)}
@@ -46,22 +46,19 @@ button{font:inherit;color:inherit}
 .chip{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--sub)}
 .chip.on{border-color:var(--ink);color:var(--ink)}
 
-/* ---------- Tabs ---------- */
 .tabs{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
 .tabs ol{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tabs ol::-webkit-scrollbar{display:none}
 .tabs a{display:block;padding:14px 12px 12px;font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
 .tabs a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 
-/* ---------- Sections ---------- */
 main{padding:20px 0 64px}
 section{background:var(--white);border-radius:16px;padding:24px;margin-bottom:16px;scroll-margin-top:60px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 h2{font-size:20px;margin:0;font-weight:800}
 .sec-head p{margin:0;color:var(--muted);font-size:13.5px}
-h3{font-size:16px;margin:0 0 10px}
+h3{font-size:16px;margin:28px 0 10px}
 
-/* labels like 출발확정 / 노쇼핑 / 팁별도 */
 .lb{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap;line-height:1.5}
 .lb-ok{background:var(--brand-soft);color:var(--brand-ink)}
 .lb-bad{background:var(--line-2);color:var(--sub)}
@@ -71,64 +68,78 @@ h3{font-size:16px;margin:0 0 10px}
 .lb-line{border:1px solid var(--line);color:var(--sub)}
 .lbs{display:flex;flex-wrap:wrap;gap:4px}
 
-/* ---------- Summary: ranking cards ---------- */
-.rank{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.rk{border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.rank{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rk{border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;position:relative;text-decoration:none}
+a.rk:hover{border-color:var(--sub)}
 .rk.best{border:1.5px solid var(--brand)}
 .rk .badge{position:absolute;top:-10px;left:14px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:4px}
-.rk .nm{font-weight:700}
+.rk .nm{font-weight:700;line-height:1.4}
 .rk .meta{font-size:13px;color:var(--muted)}
 .rk .pr{margin-top:auto;font-size:22px;font-weight:800}
 .rk .pr small{font-size:13px;font-weight:600;color:var(--muted)}
-.rk .diff{font-size:13px;font-weight:700;color:var(--sale)}
-.rk .diff.ok{color:var(--brand-ink)}
 .gauge{height:6px;background:var(--line-2);border-radius:99px;overflow:hidden}
-.gauge b{display:block;height:100%;width:var(--w);background:var(--ink);border-radius:99px}
+.gauge b{display:block;height:100%;width:var(--w);background:var(--ink);border-radius:99px;transition:width .25s}
 .rk.best .gauge b{background:var(--brand)}
+.budget{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--warn-soft);color:#7a4a0d;font-size:13.5px}
 
-/* ---------- Compare table ---------- */
-.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
-.tbl th,.tbl td{padding:13px 14px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:12px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
 .tbl thead th{font-size:13px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
 .tbl thead th.win{color:var(--brand-ink)}
-.tbl tbody th{color:var(--sub);font-weight:600;width:110px}
+.tbl tbody th{color:var(--sub);font-weight:600;width:96px}
 .tbl td.win{background:#f6fbf8;font-weight:600}
 
-/* ---------- Product list (DIY items + packages) ---------- */
-.list{display:grid;gap:0}
-.item{display:grid;grid-template-columns:132px 1fr auto;gap:16px;padding:16px 0;border-top:1px solid var(--line-2);align-items:start}
-.item:first-child{border-top:0;padding-top:0}
-.thumb{aspect-ratio:1/1;border-radius:10px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;color:#fff;font-weight:800;line-height:1.2;font-size:14px;overflow:hidden}
-.thumb small{font-weight:600;font-size:11.5px;opacity:.85}
-.th-flight{background:linear-gradient(160deg,#5b8def,#2b5fc9)}
-.th-stay{background:linear-gradient(160deg,#c9775b,#8c3f2a)}
-.th-pkg1{background:linear-gradient(160deg,#4d8f73,#245c45)}
-.th-pkg2{background:linear-gradient(160deg,#7a6bd1,#4b3d9e)}
-.th-pkg3{background:linear-gradient(160deg,#d6a03a,#a26c10)}
-.th-pkg4{background:linear-gradient(160deg,#6b7684,#3d4652)}
-.item .co{font-size:12.5px;color:var(--muted);font-weight:600}
-.item .tt{font-weight:700;font-size:15.5px;margin:2px 0 6px;line-height:1.45}
-.item .info{font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:8px}
-.item .info span+span::before{content:"·";margin-right:10px;color:var(--line)}
-.item .pr{text-align:right;min-width:150px}
-.item .pr .pct{color:var(--sale);font-weight:800;margin-right:4px}
-.item .pr del{display:block;color:var(--muted);font-size:13px}
-.item .pr strong{display:block;font-size:20px;font-weight:800}
-.item .pr .per{font-size:12.5px;color:var(--muted)}
-.item.pick .tt::after{content:"추천";margin-left:6px;font-size:11.5px;padding:1px 6px;border-radius:4px;background:var(--brand);color:#fff;vertical-align:2px}
-.total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;padding:16px;border-radius:var(--r);background:var(--bg)}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:start;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--sub)}
+.opt:has(input:checked){border:1.5px solid var(--brand);background:#f8fcfa}
+.opt input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--brand)}
+.opt .t{font-weight:700}
+.opt .d{font-size:13px;color:var(--sub)}
+.opt .p{text-align:right}
+.opt .p strong{display:block;font-size:17px;font-weight:800}
+.opt .p span{font-size:12.5px;color:var(--muted)}
+.opt .go{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--blue);text-decoration:none}
+.opt .go:hover{text-decoration:underline}
+.flightinfo{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--sub);margin-bottom:10px}
+.flightinfo b{color:var(--ink)}
+
+.ledger{width:100%;border-collapse:collapse;font-size:14px}
+.ledger td{padding:10px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+.ledger td:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:12px}
+.ledger a{color:var(--blue);text-decoration:none;font-weight:600}
+.ledger a:hover{text-decoration:underline}
+.ledger .u{display:block;font-size:12.5px;color:var(--muted)}
+
+.total{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:16px;border-radius:var(--r);background:var(--ink);color:#fff;z-index:5}
 .total .k{font-weight:700}
-.total .v{font-size:22px;font-weight:800}
-.total .v small{font-size:13px;color:var(--muted);font-weight:600;margin-left:6px}
+.total .k small{display:block;font-weight:500;opacity:.7;font-size:12.5px}
+.total .v{font-size:22px;font-weight:800;text-align:right}
+.total .v small{display:block;font-size:13px;font-weight:600;opacity:.75}
 .notice{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--warn-soft);color:#7a4a0d;font-size:13.5px}
 
 .filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .filter button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer;min-height:34px}
 .filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.item{display:grid;grid-template-columns:120px 1fr auto;gap:16px;padding:16px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;text-decoration:none;color:inherit;transition:border-color .15s}
+.item:hover{border-color:var(--sub)}
+.item[hidden]{display:none}
+.thumb{aspect-ratio:1/1;border-radius:10px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;color:#fff;font-weight:800;line-height:1.25;font-size:13.5px}
+.thumb small{font-weight:600;font-size:11.5px;opacity:.85}
+.th-1{background:linear-gradient(160deg,#4d8f73,#245c45)}
+.th-2{background:linear-gradient(160deg,#7a6bd1,#4b3d9e)}
+.th-3{background:linear-gradient(160deg,#c9775b,#8c3f2a)}
+.th-4{background:linear-gradient(160deg,#d6a03a,#a26c10)}
+.item .co{font-size:12.5px;color:var(--muted);font-weight:600}
+.item .tt{font-weight:700;font-size:15.5px;margin:2px 0 6px;line-height:1.45}
+.item .info{font-size:13px;color:var(--sub);margin-bottom:8px}
+.item .pr{text-align:right;min-width:180px}
+.item .pr .ln{display:block;font-size:12.5px;color:var(--muted)}
+.item .pr strong{display:block;font-size:20px;font-weight:800;margin-top:2px}
+.item .pr .go{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--blue)}
 .empty{display:none;padding:28px 0;text-align:center;color:var(--muted)}
 .empty.show{display:block}
 
-/* ---------- Itinerary ---------- */
 .days{list-style:none;margin:0;padding:0}
 .day{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line-2)}
 .day:first-child{border-top:0;padding-top:0}
@@ -137,11 +148,10 @@ h3{font-size:16px;margin:0 0 10px}
 .day ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .day li{display:flex;gap:8px;align-items:baseline}
 .day li .lb{flex:none}
-
-/* ---------- Checklist ---------- */
+.day a{color:var(--blue);text-decoration:none}
 .progress{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-weight:700;font-size:14px}
 .progress .gauge{flex:1;height:8px}
-.progress .gauge b{background:var(--brand);transition:width .25s}
+.progress .gauge b{background:var(--brand)}
 .checks{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .check{display:grid;grid-template-columns:24px 1fr auto;gap:12px;padding:14px 16px;border-top:1px solid var(--line-2);align-items:start}
 .check:first-child{border-top:0}
@@ -149,15 +159,11 @@ h3{font-size:16px;margin:0 0 10px}
 .check .what{font-weight:700}
 .check .how{font-size:13.5px;color:var(--sub)}
 .check .how a{color:var(--blue);text-decoration:none}
-.check .how a:hover{text-decoration:underline}
 .check.done .what{text-decoration:line-through;color:var(--muted)}
 .save-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
-
 footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
 
-/* =====================================================
-   Layout 2: Mobile (≤ 820px)
-   ===================================================== */
+/* ===== Layout 2: mobile (≤ 820px) ===== */
 @media (max-width:820px){
   body{font-size:14.5px}
   .wrap{padding:0 16px}
@@ -174,24 +180,26 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
   section{border-radius:0;margin:0 -16px 10px;padding:20px 16px}
   body.paged main section{display:none}
   body.paged main section.active{display:block}
-  .rank{grid-template-columns:1fr;gap:14px}
-  .rk .pr{font-size:20px}
+  .rank{grid-template-columns:1fr}
   .tbl thead{display:none}
   .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:100%}
   .tbl tr{padding:12px 0;border-bottom:1px solid var(--line-2)}
   .tbl tbody th{padding:0 0 6px;border:0;width:auto;color:var(--ink);font-weight:800}
-  .tbl td{padding:4px 0;border:0;display:grid;grid-template-columns:80px 1fr;gap:10px}
+  .tbl td{padding:4px 0;border:0;display:grid;grid-template-columns:92px 1fr;gap:10px}
   .tbl td::before{content:attr(data-col);font-size:12.5px;color:var(--muted);font-weight:700}
   .tbl td.win{background:none}
   .tbl td.win::before{color:var(--brand-ink)}
-  .item{grid-template-columns:88px 1fr;gap:12px}
-  .item .pr{grid-column:2;text-align:left;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
-  .item .pr del{display:inline}
-  .item .pr strong{display:inline;font-size:18px}
-  .thumb{font-size:12.5px;padding:8px}
+  .opt{grid-template-columns:22px 1fr}
+  .opt .p{grid-column:2;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+  .opt .p strong{display:inline}
+  .item{grid-template-columns:76px 1fr;gap:12px;padding:14px}
+  .item .pr{grid-column:1 / -1;text-align:left;min-width:0}
+  .thumb{font-size:11.5px;padding:7px}
+  .thumb small{font-size:10.5px}
   .day{grid-template-columns:56px 1fr;gap:10px}
   .check{grid-template-columns:24px 1fr}
   .check > .lb{grid-column:2;justify-self:start}
+  .total{bottom:env(safe-area-inset-bottom)}
   .total .v{font-size:19px}
 }
 </style>
@@ -217,7 +225,7 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
       <div><dt>1인 예산</dt><dd>200만 원</dd></div>
     </dl>
     <div class="chips" aria-label="조건">
-      <span class="chip on">노쇼핑</span><span class="chip on">노팁</span><span class="chip on">자유일정 우선</span><span class="chip">호텔 숙박</span>
+      <span class="chip on">직항</span><span class="chip on">노쇼핑</span><span class="chip on">노팁</span><span class="chip on">자유일정 우선</span>
     </div>
   </div>
 </div>
@@ -235,179 +243,74 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
 </nav>
 
 <main id="main" class="wrap">
-  <!-- Summary -->
   <section id="summary" data-tab="summary" aria-labelledby="h-summary">
-    <div class="sec-head"><h2 id="h-summary">1인 총비용 비교</h2><p>항공·숙소·현지 경비 포함 추정</p></div>
-    <div class="rank">
-      <article class="rk best">
-        <span class="badge">추천</span>
-        <span class="nm">직접 짜는 자유여행</span>
-        <span class="meta">7일 · 프라하 5박 · 4인 1실</span>
-        <div class="lbs"><span class="lb lb-ok">노쇼핑</span><span class="lb lb-ok">노팁</span><span class="lb lb-ok">자유일정</span></div>
-        <span class="pr num">약 240만 원 <small>/1인</small></span>
-        <span class="diff ok">패키지보다 80만 원 이상 저렴</span>
-        <div class="gauge"><b style="--w:54%"></b></div>
-      </article>
-      <article class="rk">
-        <span class="nm">노팁·노옵션 패키지</span>
-        <span class="meta">9일 · 동유럽 3국 · 2인 1실 ×2</span>
-        <div class="lbs"><span class="lb lb-ok">노팁</span><span class="lb lb-ok">노옵션</span><span class="lb lb-bad">매일 이동</span></div>
-        <span class="pr num">320만 원~ <small>/1인</small></span>
-        <span class="diff">연말 출발 시 더 오를 수 있음</span>
-        <div class="gauge"><b style="--w:72%"></b></div>
-      </article>
-      <article class="rk">
-        <span class="nm">일반 동유럽 패키지</span>
-        <span class="meta">9일 · 12/26 출발 확정가</span>
-        <div class="lbs"><span class="lb lb-bad">쇼핑 3회</span><span class="lb lb-bad">팁 별도</span></div>
-        <span class="pr num">443.4만 원 <small>/1인 · 팁 포함</small></span>
-        <span class="meta num">상품가 429.9만 + 가이드·기사 경비 €90 (약 13.5만)</span>
-        <span class="diff">자유여행보다 약 200만 원 비쌈</span>
-        <div class="gauge"><b style="--w:100%"></b></div>
-      </article>
-    </div>
+    <div class="sec-head"><h2 id="h-summary">1인 실제 부담액 비교</h2><p>팁·가이드 경비까지 더한 금액 · 싼 순서</p></div>
+    <div class="rank" id="rank"></div>
+    <p class="budget" id="budget-note"></p>
   </section>
 
-  <!-- Compare -->
   <section id="compare" data-tab="compare" aria-labelledby="h-compare">
-    <div class="sec-head"><h2 id="h-compare">조건별 비교</h2><p>초록 칸이 이 가족 조건에 더 맞는 쪽</p></div>
+    <div class="sec-head"><h2 id="h-compare">조건별 비교</h2><p>초록 칸이 이 가족 조건에 가장 맞는 쪽</p></div>
     <table class="tbl">
-      <thead><tr><th scope="col">항목</th><th scope="col" class="win">자유여행</th><th scope="col">노팁 패키지</th><th scope="col">일반 패키지</th></tr></thead>
+      <thead><tr><th scope="col">항목</th><th scope="col" class="win">자유여행</th><th scope="col">4인 단독 패키지</th><th scope="col">단체 노팁 패키지</th><th scope="col">단체 일반 패키지</th></tr></thead>
       <tbody>
-        <tr><th scope="row">1인 가격</th><td class="win num" data-col="자유여행">약 240만 원</td><td class="num" data-col="노팁 패키지">320~356만 원~</td><td class="num" data-col="일반 패키지">443.4만 원<br><span style="font-size:12.5px;color:var(--muted)">팁 €90(약 13.5만) 포함</span></td></tr>
-        <tr><th scope="row">4인 합계</th><td class="win num" data-col="자유여행">약 960만 원</td><td class="num" data-col="노팁 패키지">1,280만 원~</td><td class="num" data-col="일반 패키지">약 1,774만 원</td></tr>
-        <tr><th scope="row">기간</th><td class="win" data-col="자유여행">7일 (5박)</td><td data-col="노팁 패키지">9일</td><td data-col="일반 패키지">9일</td></tr>
-        <tr><th scope="row">쇼핑 · 팁</th><td class="win" data-col="자유여행"><span class="lbs"><span class="lb lb-ok">쇼핑 없음</span><span class="lb lb-ok">팁 없음</span></span></td><td data-col="노팁 패키지"><span class="lbs"><span class="lb lb-ok">대체로 없음</span></span></td><td data-col="일반 패키지"><span class="lbs"><span class="lb lb-bad">쇼핑 3회</span><span class="lb lb-bad">팁 별도</span></span></td></tr>
-        <tr><th scope="row">객실</th><td class="win" data-col="자유여행">4인 1실</td><td data-col="노팁 패키지">2인 1실 × 2</td><td data-col="일반 패키지">2인 1실 × 2</td></tr>
-        <tr><th scope="row">포함 사항</th><td data-col="자유여행">항공, 숙소</td><td data-col="노팁 패키지">항공, 호텔, 식사 대부분, 버스, 가이드, 입장료</td><td data-col="일반 패키지">위와 같음</td></tr>
-        <tr><th scope="row">일정</th><td class="win" data-col="자유여행">원하는 대로, 한 도시에 오래</td><td data-col="노팁 패키지">3개국, 매일 이동</td><td data-col="일반 패키지">매일 이동</td></tr>
-        <tr><th scope="row">준비</th><td data-col="자유여행">예약·길찾기를 직접</td><td data-col="노팁 패키지">따라만 다니면 됨</td><td data-col="일반 패키지">따라만 다니면 됨</td></tr>
+        <tr><th scope="row">1인 부담액</th><td class="win num" data-col="자유여행" id="cmp-diy-pp"></td><td class="num" data-col="4인 단독">429만 원</td><td class="num" data-col="단체 노팁">379만 원</td><td class="num" data-col="단체 일반">344만~443.4만 원<br><span class="small muted">팁 포함</span></td></tr>
+        <tr><th scope="row">4인 합계</th><td class="win num" data-col="자유여행" id="cmp-diy-total"></td><td class="num" data-col="4인 단독">1,716만 원</td><td class="num" data-col="단체 노팁">1,516만 원</td><td class="num" data-col="단체 일반">1,376만~1,774만 원</td></tr>
+        <tr><th scope="row">일정</th><td class="win" data-col="자유여행">12/27–1/2, 7일</td><td data-col="4인 단독">12/29–1/4, 7일 <span class="lb lb-warn">하루 초과</span></td><td data-col="단체 노팁">12/24–1/1, 9일</td><td data-col="단체 일반">12/24 또는 12/26 출발, 9일</td></tr>
+        <tr><th scope="row">항공</th><td class="win" data-col="자유여행">대한항공 직항 왕복</td><td data-col="4인 단독">아시아나 직항</td><td data-col="단체 노팁">단체 항공</td><td data-col="단체 일반">대한항공 단체 항공</td></tr>
+        <tr><th scope="row">쇼핑 · 팁</th><td class="win" data-col="자유여행"><span class="lbs"><span class="lb lb-ok">쇼핑 없음</span><span class="lb lb-ok">팁 없음</span></span></td><td class="win" data-col="4인 단독"><span class="lbs"><span class="lb lb-ok">노쇼핑</span><span class="lb lb-ok">노팁</span></span></td><td data-col="단체 노팁"><span class="lbs"><span class="lb lb-bad">쇼핑 3회</span><span class="lb lb-ok">노팁</span></span></td><td data-col="단체 일반"><span class="lbs"><span class="lb lb-bad">쇼핑 3~4회</span><span class="lb lb-bad">팁 €90~100</span></span></td></tr>
+        <tr><th scope="row">객실</th><td class="win" data-col="자유여행" id="cmp-diy-room"></td><td data-col="4인 단독">2인 1실 × 2</td><td data-col="단체 노팁">2인 1실 × 2</td><td data-col="단체 일반">2인 1실 × 2</td></tr>
+        <tr><th scope="row">포함 사항</th><td data-col="자유여행">항공, 숙소 (교통·입장·식비는 견적에 따로 포함)</td><td data-col="4인 단독">항공, 호텔, 공항 픽업, 프라하 가이드 투어</td><td data-col="단체 노팁">항공, 호텔, 식사 대부분, 버스, 가이드</td><td data-col="단체 일반">항공, 호텔, 식사 대부분, 버스, 가이드</td></tr>
+        <tr><th scope="row">준비</th><td data-col="자유여행">예약·길찾기를 직접</td><td data-col="4인 단독">자유일 많음, 일부 직접</td><td data-col="단체 노팁">따라만 다니면 됨</td><td data-col="단체 일반">따라만 다니면 됨</td></tr>
       </tbody>
     </table>
   </section>
 
-  <!-- DIY -->
   <section id="diy" data-tab="diy" aria-labelledby="h-diy">
-    <div class="sec-head"><h2 id="h-diy">자유여행 견적</h2><p>트립닷컴 조회가 · 세금 포함</p></div>
-    <div class="list">
-      <article class="item">
-        <div class="thumb th-flight" aria-hidden="true"><small>항공</small>ICN ⇄ PRG</div>
-        <div>
-          <span class="co">LOT 폴란드항공 · 바르샤바 1회 경유</span>
-          <p class="tt">인천 → 프라하 왕복 4인</p>
-          <div class="info"><span>12/27 08:40 출발 · 17:15 도착</span><span>1/1 귀국편</span><span>위탁 23kg</span></div>
-          <div class="lbs"><span class="lb lb-warn">9석 미만 남음</span><span class="lb lb-line">대한항공 직항 1인 1,914,800원</span></div>
-        </div>
-        <div class="pr"><strong class="num">5,686,000원</strong><span class="per num">1인 1,421,500원</span></div>
-      </article>
-      <article class="item pick">
-        <div class="thumb th-stay" aria-hidden="true"><small>숙소</small>4인 1실</div>
-        <div>
-          <span class="co">말라스트라나 · 평점 8.9</span>
-          <p class="tt">Royal Prague City Apartments</p>
-          <div class="info"><span>패밀리 스튜디오</span><span>퀸 2 또는 싱글 4</span><span>5박</span></div>
-          <div class="lbs"><span class="lb lb-sale">20% 할인</span><span class="lb lb-ok">중심가 도보</span></div>
-        </div>
-        <div class="pr"><strong class="num">2,524,150원</strong><span class="per">5박 총액</span></div>
-      </article>
-      <article class="item">
-        <div class="thumb th-stay" aria-hidden="true"><small>숙소</small>아파트</div>
-        <div>
-          <span class="co">중앙역 근처 · 평점 8.8 · 리뷰 1,470</span>
-          <p class="tt">Rehorova Apartments</p>
-          <div class="info"><span>47㎡ 아파트 1채</span><span>주방</span><span>5박</span></div>
-          <div class="lbs"><span class="lb lb-ok">무료 취소</span></div>
-        </div>
-        <div class="pr"><strong class="num">2,585,446원</strong><span class="per">5박 총액</span></div>
-      </article>
-      <article class="item">
-        <div class="thumb th-stay" aria-hidden="true"><small>숙소</small>호텔 2실</div>
-        <div>
-          <span class="co">시내 외곽 · 평점 8.8</span>
-          <p class="tt">Comfort Hotel Prague City East</p>
-          <div class="info"><span>더블·트윈 2실</span><span>5박</span></div>
-          <div class="lbs"><span class="lb lb-blue">조식 포함</span><span class="lb lb-bad">트램 이동</span></div>
-        </div>
-        <div class="pr"><strong class="num">2,368,880원</strong><span class="per">5박 총액</span></div>
-      </article>
-      <article class="item">
-        <div class="thumb th-stay" aria-hidden="true"><small>숙소</small>패밀리룸</div>
-        <div>
-          <span class="co">말라스트라나 · 평점 8.5</span>
-          <p class="tt">Hotel Atos</p>
-          <div class="info"><span>싱글 침대 4개</span><span>5박</span></div>
-          <div class="lbs"><span class="lb lb-blue">조식 포함</span><span class="lb lb-ok">일반 호텔</span></div>
-        </div>
-        <div class="pr"><strong class="num">3,426,227원</strong><span class="per">5박 총액</span></div>
-      </article>
+    <div class="sec-head"><h2 id="h-diy">자유여행 견적</h2><p>항공·숙소를 고르면 총액이 바로 바뀌어요</p></div>
+
+    <h3 style="margin-top:0">① 항공권 · 대한항공 직항 왕복</h3>
+    <div class="flightinfo">
+      <span><b>가는 편</b> 12/27(일) 10:50 인천 → 16:20 프라하</span>
+      <span><b>오는 편</b> 1/1(금) 18:30 프라하 → 1/2(토) 13:50 인천</span>
+      <span>위탁 수하물 23kg 포함</span>
     </div>
-    <div class="total"><span class="k">추천 조합 4인 합계<br><span style="font-weight:500;color:var(--muted);font-size:13px">항공 + Royal Prague + 현지 경비 140~160만 원</span></span><span class="v num">약 960만 원<small>1인 약 240만 원</small></span></div>
-    <p class="notice">12/26 출발로 하루 당기면 항공권이 더 쌀 수 있어요 (구글 항공 검색 KLM 1인 1,163,100원, 대신 1박 추가).</p>
+    <div class="opts" id="flight-opts" role="radiogroup" aria-label="항공 운임"></div>
+
+    <h3>② 숙소 · 프라하 5박 (12/27–1/1, 4인 1실)</h3>
+    <div class="opts" id="hotel-opts" role="radiogroup" aria-label="숙소"></div>
+
+    <h3>③ 현지 교통 · 입장권 (공식 요금 × 4명)</h3>
+    <table class="ledger" id="local-ledger"></table>
+
+    <div class="total" aria-live="polite">
+      <span class="k">4인 합계<small id="total-break"></small></span>
+      <span class="v num"><span id="total-4"></span><small id="total-1"></small></span>
+    </div>
+    <p class="notice">트립닷컴 가격은 2026.12.17 조회 기준이며 수시로 바뀌어요. 이 날짜 인천–프라하 직항은 대한항공 1편뿐이라, 운임 종류(환불·변경 조건)로 고르게 했어요. 숙소 가격은 세금·서비스비 포함 총액이고, 프라하 숙박세는 현장에서 따로 받을 수 있어요.</p>
   </section>
 
-  <!-- Packages -->
   <section id="packages" data-tab="packages" aria-labelledby="h-packages">
-    <div class="sec-head"><h2 id="h-packages">동유럽 패키지</h2><p>12/24–29 출발 검색 결과 중 조건에 가까운 상품</p></div>
+    <div class="sec-head"><h2 id="h-packages">패키지 (실제 출발일 기준)</h2><p>누르면 상품 페이지로 이동 · 팁·가이드 경비 포함 총액</p></div>
     <div class="filter" role="group" aria-label="패키지 필터">
       <button type="button" data-f="all" aria-pressed="true">전체</button>
       <button type="button" data-f="noshop" aria-pressed="false">노쇼핑</button>
-      <button type="button" data-f="notip" aria-pressed="false">노팁</button>
-      <button type="button" data-f="short" aria-pressed="false">8일 이하</button>
+      <button type="button" data-f="notip" aria-pressed="false">현지 경비 없음</button>
+      <button type="button" data-f="window" aria-pressed="false">12/25–1/3 안</button>
     </div>
-    <div class="list" id="pkg-list">
-      <article class="item" data-tags="notip noshop">
-        <div class="thumb th-pkg1" aria-hidden="true"><small>8박 9일</small>체코·헝가리·오스트리아</div>
-        <div>
-          <span class="co">참좋은여행 · 풀패키지</span>
-          <p class="tt">[노팁 노옵션] 동유럽 3개국 9일 · 일급호텔 · 패키지 속 자유</p>
-          <div class="info"><span>3개국</span><span>2인 1실</span></div>
-          <div class="lbs"><span class="lb lb-ok">노팁</span><span class="lb lb-ok">노옵션</span></div>
-        </div>
-        <div class="pr"><strong class="num">3,262,000원~</strong><span class="per">1인 · 표시가</span></div>
-      </article>
-      <article class="item" data-tags="notip">
-        <div class="thumb th-pkg2" aria-hidden="true"><small>7박 9일</small>세미패키지</div>
-        <div>
-          <span class="co">교원투어 여행이지 · 세미패키지</span>
-          <p class="tt">동유럽 3국 9일 [노옵션/노팁] 프라하 2연박 · 3대 자유시간</p>
-          <div class="info"><span>3개국</span><span>프라하 자유일</span></div>
-          <div class="lbs"><span class="lb lb-ok">노팁</span><span class="lb lb-ok">노옵션</span><span class="lb lb-bad">아울렛 일정</span></div>
-        </div>
-        <div class="pr"><strong class="num">3,199,000원~</strong><span class="per">1인 · 표시가</span></div>
-      </article>
-      <article class="item" data-tags="">
-        <div class="thumb th-pkg3" aria-hidden="true"><small>7박 9일</small>12/26 출발</div>
-        <div>
-          <span class="co">노랑풍선 · 풀패키지 · 대한항공 직항</span>
-          <p class="tt">동유럽 3국 9일 · 크리스마스 마켓 · 부다페스트 유람선</p>
-          <div class="info"><span>12/26(토) 10:50 출발</span><span>출발확정</span></div>
-          <div class="lbs"><span class="lb lb-blue">출발확정</span><span class="lb lb-bad">쇼핑 3회</span><span class="lb lb-bad">팁 별도</span></div>
-        </div>
-        <div class="pr"><span class="per num">상품가 4,170,030원 (3% 할인가)</span><span class="per num">+ 가이드·기사 경비 €90 ≈ 135,000원</span><strong class="num">4,305,030원</strong><span class="per">1인 · 팁 포함 총액</span></div>
-      </article>
-      <article class="item" data-tags="short">
-        <div class="thumb th-pkg4" aria-hidden="true"><small>7박 8일</small>체코·오스트리아</div>
-        <div>
-          <span class="co">참좋은여행 · 풀패키지</span>
-          <p class="tt">[무리 없이, 빠짐 없이] 체코 오스트리아 2개국 8일 · 대도시 2연박</p>
-          <div class="info"><span>2개국</span><span>자유시간 포함</span></div>
-          <div class="lbs"><span class="lb lb-bad">팁 별도 (추정)</span><span class="lb lb-line">쇼핑 조건 확인 필요</span></div>
-        </div>
-        <div class="pr"><span class="per num">상품가 1,990,000원~</span><span class="per num">+ 가이드·기사 경비 €80 ≈ 120,000원</span><strong class="num">2,110,000원~</strong><span class="per">1인 · 팁 포함 총액</span></div>
-      </article>
-      <p class="empty" id="pkg-empty">조건에 맞는 상품이 없어요. 필터를 ‘전체’로 바꿔 보세요.</p>
-    </div>
-    <p class="notice">같은 노랑풍선 상품도 평소 260.5만 원인데 12/26 출발은 429.9만 원이에요. ‘~’ 표시가는 연말에 크게 오를 수 있어요. 팁 별도 상품은 현지에서 내는 가이드·기사 경비(1인 하루 약 €10)를 일수만큼 더해 팁 포함 총액으로 표시했어요 (1유로 ≈ 1,500원 가정). 노팁 상품은 추가 경비가 없어 표시가 그대로예요.</p>
+    <div id="pkg-list"></div>
+    <p class="empty" id="pkg-empty">조건에 맞는 상품이 없어요. 필터를 ‘전체’로 바꿔 보세요.</p>
+    <p class="notice">가격과 경비는 각 상품 페이지의 해당 출발일 기준이에요. 현지에서 내는 가이드·기사 경비는 상품 페이지에 적힌 유로 금액을 1유로 ≈ 1,500원으로 환산해 더했어요. 처음에 넣었던 참좋은여행 노팁 9일(326.2만 원), 체코·오스트리아 8일(199만 원), 교원투어 9일(319.9만 원)은 확인해 보니 1월 출발 가격이라 뺐어요.</p>
   </section>
 
-  <!-- Plan + booking -->
   <section id="plan" data-tab="plan" aria-labelledby="h-plan">
     <div class="sec-head"><h2 id="h-plan">일정 (무료 명소 위주)</h2><p><span class="lb lb-ok">무료</span> <span class="lb lb-sale">미리 예매</span> <span class="lb lb-warn">현장 구매</span></p></div>
     <ol class="days">
       <li class="day"><div class="d">D1<span>12/27 일</span></div><ul>
-        <li><span class="lb lb-ok">무료</span>17:15 프라하 도착 → 체크인</li>
-        <li><span class="lb lb-ok">무료</span>구시가 크리스마스 마켓, 트리 점등 (16:30부터 매시 30분)</li></ul></li>
+        <li><span class="lb lb-line">이동</span>16:20 프라하 도착 → 59번 버스 + 지하철 (90분권 46코루나)</li>
+        <li><span class="lb lb-ok">무료</span>구시가 크리스마스 마켓, 트리 점등</li></ul></li>
       <li class="day"><div class="d">D2<span>12/28 월</span></div><ul>
+        <li><span class="lb lb-sale">앱</span>72시간권 시작 (<a href="https://pidlitacka.cz/en" target="_blank" rel="noopener">PID Lítačka</a> 340코루나)</li>
         <li><span class="lb lb-ok">무료</span>구시가 광장, 천문시계, 틴 성당</li>
         <li><span class="lb lb-ok">무료</span>카를교 → 말라스트라나, 존 레논 벽, 캄파 섬</li>
         <li><span class="lb lb-sale">예매</span>구시청사 탑 야경 · 350코루나</li></ul></li>
@@ -415,88 +318,205 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
         <li><span class="lb lb-sale">예매</span>프라하성 내부 · 450코루나 (9–17시)</li>
         <li><span class="lb lb-ok">무료</span>근위병 교대식, 성 정원 → 레트나 공원 전망</li></ul></li>
       <li class="day"><div class="d">D4<span>12/30 수</span></div><ul>
-        <li><span class="lb lb-sale">예매</span>체스키크룸로프 왕복 버스 (편도 약 2.5–3시간)</li>
+        <li><span class="lb lb-sale">예매</span><a href="https://regiojet.com/" target="_blank" rel="noopener">RegioJet</a> 버스로 체스키크룸로프 왕복 (편도 2시간 40분, 230코루나~)</li>
         <li><span class="lb lb-ok">무료</span>마을 산책, 성 정원</li>
         <li><span class="lb lb-warn">현장</span>성 박물관·탑 280코루나 (겨울 화–일 9:00–15:30)</li></ul></li>
       <li class="day"><div class="d">D5<span>12/31 목</span></div><ul>
+        <li><span class="lb lb-sale">앱</span>24시간권 140코루나</li>
         <li><span class="lb lb-ok">무료</span>비셰흐라드 성벽, 리에그로비 공원</li>
-        <li><span class="lb lb-ok">무료</span>오후 휴식 → 밤 새해 카운트다운</li></ul></li>
+        <li><span class="lb lb-ok">무료</span>밤 새해 카운트다운</li></ul></li>
       <li class="day"><div class="d">D6<span>1/1 금</span></div><ul>
-        <li><span class="lb lb-line">이동</span>귀국편 탑승 (공휴일, 영업 단축 많음)</li></ul></li>
+        <li><span class="lb lb-line">이동</span>공항 이동 (90분권 46코루나) → 18:30 대한항공 직항</li></ul></li>
       <li class="day"><div class="d">D7<span>1/2 토</span></div><ul>
-        <li><span class="lb lb-line">도착</span>인천 도착</li></ul></li>
+        <li><span class="lb lb-line">도착</span>13:50 인천 도착</li></ul></li>
     </ol>
 
-    <h3 id="booking" style="margin-top:28px">예매 체크리스트</h3>
+    <h3 id="booking">예매 체크리스트</h3>
     <div class="progress" aria-live="polite"><span id="prog-text">0 / 7 완료</span><div class="gauge"><b id="prog-fill" style="--w:0%"></b></div></div>
     <ul class="checks" id="checks">
-      <li class="check"><input type="checkbox" id="c1" data-key="flight"><label for="c1"><span class="what">항공권 4장</span><br><span class="how">LOT 12/27 출발 · <a href="https://kr.trip.com/flights/" target="_blank" rel="noopener">트립닷컴</a> · 잔여석 적음</span></label><span class="lb lb-sale">가장 먼저</span></li>
-      <li class="check"><input type="checkbox" id="c2" data-key="stay"><label for="c2"><span class="what">숙소 5박</span><br><span class="how">침대 4개(또는 퀸 2개)인지 확인 · <a href="https://kr.trip.com/hotels/" target="_blank" rel="noopener">트립닷컴 호텔</a></span></label><span class="lb lb-sale">항공 직후</span></li>
-      <li class="check"><input type="checkbox" id="c3" data-key="bus"><label for="c3"><span class="what">체스키크룸로프 왕복 버스</span><br><span class="how"><a href="https://www.regiojet.com/" target="_blank" rel="noopener">RegioJet</a> · <a href="https://www.flixbus.com/" target="_blank" rel="noopener">FlixBus</a> · 4명 같은 시간대</span></label><span class="lb lb-sale">미리</span></li>
-      <li class="check"><input type="checkbox" id="c4" data-key="castle"><label for="c4"><span class="what">프라하성 내부 입장권</span><br><span class="how"><a href="https://www.hrad.cz/en/prague-castle-for-visitors/tickets" target="_blank" rel="noopener">공식 사이트 hrad.cz</a> · 가족권 950코루나 확인</span></label><span class="lb lb-warn">권장</span></li>
-      <li class="check"><input type="checkbox" id="c5" data-key="tower"><label for="c5"><span class="what">구시청사 탑</span><br><span class="how"><a href="https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock-staromestska-radnice-s-orlojem/" target="_blank" rel="noopener">prague.eu 공식 예매</a> · 온라인은 탑 입장만</span></label><span class="lb lb-warn">권장</span></li>
-      <li class="check"><input type="checkbox" id="c6" data-key="transit"><label for="c6"><span class="what">대중교통 패스</span><br><span class="how">PID Lítačka 앱에서 24·72시간권</span></label><span class="lb lb-warn">출발 전</span></li>
+      <li class="check"><input type="checkbox" id="c1" data-key="flight"><label for="c1"><span class="what">항공권 4장 (대한항공 직항)</span><br><span class="how"><a id="chk-flight" href="#" target="_blank" rel="noopener">트립닷컴 직항 검색</a> · 4명 같이 예약</span></label><span class="lb lb-sale">가장 먼저</span></li>
+      <li class="check"><input type="checkbox" id="c2" data-key="stay"><label for="c2"><span class="what">숙소 5박</span><br><span class="how"><a id="chk-hotel" href="#" target="_blank" rel="noopener">선택한 숙소 예약 페이지</a> · 침대 4개인지 확인</span></label><span class="lb lb-sale">항공 직후</span></li>
+      <li class="check"><input type="checkbox" id="c3" data-key="bus"><label for="c3"><span class="what">체스키크룸로프 왕복 버스</span><br><span class="how"><a href="https://regiojet.com/" target="_blank" rel="noopener">RegioJet</a> · <a href="https://www.flixbus.com/" target="_blank" rel="noopener">FlixBus</a> · 4명 같은 시간대</span></label><span class="lb lb-sale">미리</span></li>
+      <li class="check"><input type="checkbox" id="c4" data-key="castle"><label for="c4"><span class="what">프라하성 내부 입장권</span><br><span class="how"><a href="https://www.hrad.cz/en/prague-castle-for-visitors/tickets" target="_blank" rel="noopener">공식 사이트 hrad.cz</a></span></label><span class="lb lb-warn">권장</span></li>
+      <li class="check"><input type="checkbox" id="c5" data-key="tower"><label for="c5"><span class="what">구시청사 탑</span><br><span class="how"><a href="https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock-staromestska-radnice-s-orlojem/" target="_blank" rel="noopener">prague.eu 공식 예매</a></span></label><span class="lb lb-warn">권장</span></li>
+      <li class="check"><input type="checkbox" id="c6" data-key="transit"><label for="c6"><span class="what">대중교통 티켓 앱</span><br><span class="how"><a href="https://pidlitacka.cz/en" target="_blank" rel="noopener">PID Lítačka</a> 앱 설치 · 앱 구매가 종이표보다 저렴</span></label><span class="lb lb-warn">출발 전</span></li>
       <li class="check"><input type="checkbox" id="c7" data-key="nye"><label for="c7"><span class="what">12/31 저녁 식당 예약</span><br><span class="how">연말엔 빨리 차요</span></label><span class="lb lb-line">선택</span></li>
     </ul>
-    <p class="save-note" id="save-note">체크 상태는 이 브라우저에만 저장돼요.</p>
+    <p class="save-note" id="save-note">체크와 항공·숙소 선택은 이 브라우저에만 저장돼요.</p>
   </section>
 
-  <footer>가격은 2026.12.17 트립닷컴·네이버 패키지·구글 항공 조회 기준이며 수시로 바뀝니다. 현지 경비는 추정치예요. 1코루나 ≈ 60~65원, 1유로 ≈ 1,500원. 패키지 팁은 1인 하루 €10 기준 추정치예요. 이 페이지는 개인 여행 계획용 비교 자료이며 여행사·포털과 관계없습니다.</footer>
+  <footer>가격은 2026.12.17 트립닷컴, 네이버 패키지 상품 페이지, 각 공식 사이트 기준이며 수시로 바뀝니다. 환산: 1코루나 ≈ 61원, 1유로 ≈ 1,500원. 식비는 추정치예요. 이 페이지는 개인 여행 계획용 비교 자료이며 여행사·포털과 관계없습니다.</footer>
 </main>
 
 <script>
 (() => {
-  // Layout 2 (mobile): top tabs switch one panel at a time
+  const CZK = 61, EUR = 1500, PAX = 4;
+  const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+  const man = n => (Math.round(n / 1000) / 10).toLocaleString('ko-KR') + '만 원';
+  const FLIGHT_URL = 'https://kr.trip.com/flights/showfarefirst?dcity=sel&acity=prg&ddate=2026-12-27&rdate=2027-01-01&triptype=rt&class=y&quantity=4&locale=ko-KR&curr=KRW&nonstoponly=on';
+  const hotelUrl = id => `https://kr.trip.com/hotels/detail/?cityId=1288&hotelId=${id}&checkIn=2026-12-27&checkOut=2027-01-01&adult=4&children=0&crn=1&curr=KRW&locale=ko-KR`;
+
+  const FLIGHTS = [
+    { id: 'basic',  name: '일반석 기본 운임',       pp: 2144800, note: '구매 후 24시간 이내 무료 취소 · 변경 수수료 10만 원부터' },
+    { id: 'flex',   name: '기본 운임 + 트립플렉스', pp: 2289100, note: '무료 취소·변경 (1인 +144,300원)' },
+    { id: 'refund', name: '일반석 환불 가능 운임',  pp: 2323000, note: '12/18 08:29까지 무료 취소 · 무료 변경 · 4석 남음' },
+  ];
+  const HOTELS = [
+    { id: 7195116,  name: 'Royal Prague City Apartments',   area: '말라스트라나 · 평점 8.9', room: '패밀리 스튜디오 · 퀸 2 또는 싱글 4', total: 2498234, tags: ['중심가 도보'] },
+    { id: 14201528, name: 'Rehorova Apartments',            area: '지슈코프(중앙역 근처) · 평점 8.8', room: '아파트 47㎡ · 침대 3 · 주방', total: 2563260, tags: ['무료 취소'] },
+    { id: 7774906,  name: 'Alveo Suites',                   area: '신시가 · 평점 8.4', room: '스위트 · 싱글 2 + 소파베드', total: 2645471, tags: [] },
+    { id: 10649391, name: 'Old Town – Aparthotel Michalska', area: '구시가 · 평점 8.0', room: '아파트 30㎡ · 침실 2 · 미니키친', total: 2998405, tags: ['구시가 중심'] },
+    { id: 2193074,  name: 'Hilton Prague Atrium',           area: '카를린 · 평점 8.8', room: '패밀리룸 · 킹 1 + 소파베드', total: 3029745, tags: ['조식 포함'] },
+    { id: 748356,   name: 'Hotel Atos',                     area: '말라스트라나 · 평점 8.5', room: '패밀리룸 · 싱글 4', total: 3396737, tags: ['조식 포함'] },
+  ];
+  // per-person prices in CZK (official 2026 price lists)
+  const LOCAL = [
+    { name: '공항 ↔ 시내 90분권 × 2회', unit: '46코루나 × 2 (앱 기준)', czk: 92,  url: 'https://pidlitacka.cz/en', link: 'PID Lítačka' },
+    { name: '대중교통 72시간권 (12/28–12/30)', unit: '340코루나 (앱 기준)', czk: 340, url: 'https://pidlitacka.cz/en', link: 'PID Lítačka' },
+    { name: '대중교통 24시간권 (12/31)', unit: '140코루나 (앱 기준)', czk: 140, url: 'https://pidlitacka.cz/en', link: 'PID Lítačka' },
+    { name: '체스키크룸로프 왕복 버스', unit: '230코루나 × 2 (사전 예매가)', czk: 460, url: 'https://regiojet.com/', link: 'RegioJet' },
+    { name: '프라하성 내부 입장권', unit: '450코루나', czk: 450, url: 'https://www.hrad.cz/en/prague-castle-for-visitors/tickets', link: 'hrad.cz' },
+    { name: '구시청사 탑', unit: '350코루나', czk: 350, url: 'https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock-staromestska-radnice-s-orlojem/', link: 'prague.eu' },
+    { name: '체스키크룸로프 성 박물관 + 탑', unit: '280코루나 (현장 구매)', czk: 280, url: 'https://www.zamek-ceskykrumlov.cz/en/', link: '체스키크룸로프 성' },
+  ];
+  const FOOD_EUR_DAY = 35, FOOD_DAYS = 5;
+
+  const PACKAGES = [
+    { cls: 'th-1', thumb: '<small>5박 7일</small>4인 단독', co: '여기어때 · 세미패키지 · 단독 출발',
+      title: '[우리만어때] 체코 프라하 7일 (4인 단독출발 + 프라하 핵심 가이드투어 + 미팅/샌딩)',
+      info: '12/29(화) 아시아나 직항 출발 → 1/4 귀국', price: 4290000, feeEur: 0, feeNote: '가이드·기사 경비 포함 · 숙박세 별도(1박 5~8유로)',
+      tags: ['noshop', 'notip'], labels: [['lb-ok','노쇼핑'],['lb-ok','노팁'],['lb-warn','귀국 하루 초과']],
+      url: 'https://pkgtour.naver.com/products/gctour/OPEU26000163-OZ-49661011-GC-20261229' },
+    { cls: 'th-2', thumb: '<small>7박 9일</small>동유럽 4국', co: '여기어때 · 풀패키지',
+      title: '[노팁/노옵션/노환차] 동유럽 4국 9일 · 크리스마스 마켓',
+      info: '12/24(목) 11:25 출발 → 1/1 귀국 · 출발확정', price: 3790000, feeEur: 0, feeNote: '가이드·기사 경비 포함',
+      tags: ['notip', 'window'], labels: [['lb-ok','노팁'],['lb-bad','쇼핑 3회'],['lb-blue','출발확정']],
+      url: 'https://pkgtour.naver.com/products/gctour/OPEU26000200-OZ-100105014-GC-20261224' },
+    { cls: 'th-3', thumb: '<small>7박 9일</small>동유럽 4국', co: '여기어때 · 풀패키지 · 대한항공',
+      title: '[벨베데레] 동유럽 4국 9일 · 크리스마스 마켓',
+      info: '12/24(목) 10:50 출발 → 1/1 귀국 · 출발확정', price: 3290000, feeEur: 100, feeNote: '가이드·기사 경비 €100 현지 지불',
+      tags: ['window'], labels: [['lb-bad','팁별도'],['lb-bad','쇼핑 4회'],['lb-blue','출발확정']],
+      url: 'https://pkgtour.naver.com/products/gctour/OPEU25000022-OZ-100091949-GC-20261224' },
+    { cls: 'th-4', thumb: '<small>7박 9일</small>12/26 출발', co: '노랑풍선 · 풀패키지 · 대한항공',
+      title: '동유럽 3국 9일 · 크리스마스 마켓 · 부다페스트 유람선 · 2대 야간투어',
+      info: '12/26(토) 출발 → 1/3 귀국', price: 4299000, feeEur: 90, feeNote: '가이드·기사 경비 €90 현지 지불',
+      tags: ['window'], labels: [['lb-bad','팁별도'],['lb-bad','쇼핑 3회']],
+      url: 'https://pkgtour.naver.com/products/ybtour/EEP1054KE02-20261226' },
+  ];
+  PACKAGES.forEach(p => p.total = p.price + p.feeEur * EUR);
+
+  const KEY = 'prague-2026-checklist', SEL = 'prague-2026-selection';
+  const note = document.getElementById('save-note');
+  const noSave = () => { note.textContent = '이 브라우저에서는 저장이 안 돼요. 새로고침하면 체크와 선택이 사라집니다.'; };
+  let sel = { flight: 'basic', hotel: HOTELS[0].id };
+  try { sel = Object.assign(sel, JSON.parse(localStorage.getItem(SEL) || '{}')); } catch { noSave(); }
+  if (!FLIGHTS.some(f => f.id === sel.flight)) sel.flight = 'basic';
+  if (!HOTELS.some(h => h.id === +sel.hotel)) sel.hotel = HOTELS[0].id;
+  const saveSel = () => { try { localStorage.setItem(SEL, JSON.stringify(sel)); } catch { noSave(); } };
+
+  const fo = document.getElementById('flight-opts');
+  fo.innerHTML = FLIGHTS.map(f => `
+    <label class="opt"><input type="radio" name="flight" value="${f.id}" ${f.id === sel.flight ? 'checked' : ''}>
+      <span><span class="t">${f.name}</span><br><span class="d">${f.note}</span><br><a class="go" href="${FLIGHT_URL}" target="_blank" rel="noopener">트립닷컴에서 예약 ›</a></span>
+      <span class="p"><strong class="num">${won(f.pp)}</strong><span class="num">1인 · 4인 ${won(f.pp * PAX)}</span></span></label>`).join('');
+  const ho = document.getElementById('hotel-opts');
+  ho.innerHTML = HOTELS.map(h => `
+    <label class="opt"><input type="radio" name="hotel" value="${h.id}" ${h.id === +sel.hotel ? 'checked' : ''}>
+      <span><span class="t">${h.name}</span><br><span class="d">${h.area} · ${h.room}</span>
+        ${h.tags.length ? `<span class="lbs" style="margin-top:4px">${h.tags.map(t => `<span class="lb lb-ok">${t}</span>`).join('')}</span>` : ''}
+        <a class="go" href="${hotelUrl(h.id)}" target="_blank" rel="noopener">트립닷컴에서 예약 ›</a></span>
+      <span class="p"><strong class="num">${won(h.total)}</strong><span class="num">5박 총액 · 1인 ${won(h.total / PAX)}</span></span></label>`).join('');
+
+  const localPP = LOCAL.reduce((s, l) => s + l.czk, 0) * CZK;
+  const foodPP = FOOD_EUR_DAY * FOOD_DAYS * EUR;
+  document.getElementById('local-ledger').innerHTML = LOCAL.map(l => `
+    <tr><td>${l.name} · <a href="${l.url}" target="_blank" rel="noopener">${l.link} ›</a><span class="u">${l.unit} × 4명</span></td><td class="num">${won(l.czk * CZK * PAX)}</td></tr>`).join('') +
+    `<tr><td>식비·간식 <span class="lb lb-warn">추정</span><span class="u">1인 하루 €${FOOD_EUR_DAY} × ${FOOD_DAYS}일 × 4명</span></td><td class="num">${won(foodPP * PAX)}</td></tr>`;
+
+  document.getElementById('pkg-list').innerHTML = PACKAGES.map(p => `
+    <a class="item" href="${p.url}" target="_blank" rel="noopener" data-tags="${p.tags.join(' ')}">
+      <div class="thumb ${p.cls}" aria-hidden="true">${p.thumb}</div>
+      <div><span class="co">${p.co}</span><p class="tt">${p.title}</p><div class="info">${p.info}</div>
+        <div class="lbs">${p.labels.map(([c, t]) => `<span class="lb ${c}">${t}</span>`).join('')}</div></div>
+      <div class="pr"><span class="ln num">상품가 ${won(p.price)}</span>
+        <span class="ln">${p.feeEur ? `+ ${p.feeNote} ≈ ${won(p.feeEur * EUR)}` : p.feeNote}</span>
+        <strong class="num">${won(p.total)}</strong><span class="ln">1인 실제 부담액</span><span class="go">상품 페이지 보기 ›</span></div>
+    </a>`).join('');
+
   const mq = window.matchMedia('(max-width: 820px)');
   const sections = [...document.querySelectorAll('main section')];
   const links = [...document.querySelectorAll('.tabs a')];
   const tabOf = id => { const el = id && document.getElementById(id); return (el && (el.dataset.tab || el.closest('section')?.dataset.tab)) || 'summary'; };
   const mark = tab => links.forEach(a => a.setAttribute('aria-current', String(a.dataset.tab === tab)));
-
-  function show(tab) {
-    sections.forEach(s => s.classList.toggle('active', s.dataset.tab === tab));
-    mark(tab);
+  function show(tab) { sections.forEach(s => s.classList.toggle('active', s.dataset.tab === tab)); mark(tab); }
+  function go(tab) {
+    history.replaceState(null, '', '#' + tab); show(tab);
+    window.scrollTo({ top: document.querySelector('.tabs').offsetTop });
   }
+
+  function recalc() {
+    const f = FLIGHTS.find(x => x.id === sel.flight), h = HOTELS.find(x => x.id === +sel.hotel);
+    const total = f.pp * PAX + h.total + (localPP + foodPP) * PAX, pp = total / PAX;
+    document.getElementById('total-4').textContent = won(total);
+    document.getElementById('total-1').textContent = '1인 ' + won(pp);
+    document.getElementById('total-break').textContent = `항공 ${man(f.pp * PAX)} + 숙소 ${man(h.total)} + 교통·입장 ${man(localPP * PAX)} + 식비 ${man(foodPP * PAX)}`;
+    document.getElementById('cmp-diy-pp').textContent = man(pp);
+    document.getElementById('cmp-diy-total').textContent = man(total);
+    document.getElementById('cmp-diy-room').textContent = `4인 1실 · ${h.name}`;
+    document.getElementById('chk-flight').href = FLIGHT_URL;
+    document.getElementById('chk-hotel').href = hotelUrl(h.id);
+    document.getElementById('chk-hotel').textContent = `${h.name} 예약 페이지`;
+
+    const rows = [{ nm: '직접 짜는 자유여행', meta: `대한항공 직항 · ${h.name} 5박`, pp, href: '#diy', labels: [['lb-ok','노쇼핑'],['lb-ok','노팁'],['lb-ok','직항']] }]
+      .concat(PACKAGES.map(p => ({ nm: p.title, meta: `${p.co.split(' · ')[0]} · ${p.info}`, pp: p.total, href: p.url, ext: true, labels: p.labels })))
+      .sort((a, b) => a.pp - b.pp);
+    const max = Math.max(...rows.map(r => r.pp));
+    document.getElementById('rank').innerHTML = rows.map((r, i) => `
+      <a class="rk ${i === 0 ? 'best' : ''}" href="${r.href}" ${r.ext ? 'target="_blank" rel="noopener"' : 'data-internal="diy"'}>
+        ${i === 0 ? '<span class="badge">가장 저렴</span>' : ''}
+        <span class="nm">${r.nm}</span><span class="meta">${r.meta}</span>
+        <div class="lbs">${r.labels.map(([c, t]) => `<span class="lb ${c}">${t}</span>`).join('')}</div>
+        <span class="pr num">${man(r.pp)} <small>/1인</small></span>
+        <div class="gauge"><b style="--w:${Math.round(r.pp / max * 100)}%"></b></div>
+      </a>`).join('');
+    const over = pp - 2000000;
+    document.getElementById('budget-note').textContent = over > 0
+      ? `직항 조건이면 자유여행도 1인 예산 200만 원보다 약 ${man(over)} 더 들어요. 직항 항공권만 1인 214만 원 이상이에요.`
+      : '자유여행은 1인 예산 200만 원 안이에요.';
+  }
+  document.getElementById('rank').addEventListener('click', e => {
+    const a = e.target.closest('a[data-internal]');
+    if (a && mq.matches) { e.preventDefault(); go('diy'); }
+  });
+  fo.addEventListener('change', e => { sel.flight = e.target.value; saveSel(); recalc(); });
+  ho.addEventListener('change', e => { sel.hotel = +e.target.value; saveSel(); recalc(); });
+
   function applyMode() {
     document.body.classList.toggle('paged', mq.matches);
     if (mq.matches) show(tabOf(location.hash.slice(1)));
   }
   links.forEach(a => a.addEventListener('click', e => {
-    if (!mq.matches) return; // desktop: normal anchor scroll
-    e.preventDefault();
-    history.replaceState(null, '', '#' + a.dataset.tab);
-    show(a.dataset.tab);
-    window.scrollTo({ top: document.querySelector('.tabs').offsetTop });
-    a.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (!mq.matches) return;
+    e.preventDefault(); go(a.dataset.tab); a.scrollIntoView({ block: 'nearest', inline: 'center' });
   }));
   mq.addEventListener('change', applyMode);
   window.addEventListener('hashchange', applyMode);
-  applyMode();
 
-  // Layout 1 (desktop): underline the tab for the section in view
   const io = new IntersectionObserver(entries => {
     if (mq.matches) return;
     entries.forEach(e => { if (e.isIntersecting) mark(e.target.dataset.tab); });
   }, { rootMargin: '-35% 0px -55% 0px' });
   sections.forEach(s => io.observe(s));
 
-  // Package filter
   const fbtns = [...document.querySelectorAll('.filter button')];
   const items = [...document.querySelectorAll('#pkg-list .item')];
   fbtns.forEach(b => b.addEventListener('click', () => {
     fbtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     let shown = 0;
-    items.forEach(it => {
-      const ok = b.dataset.f === 'all' || it.dataset.tags.split(' ').includes(b.dataset.f);
-      it.hidden = !ok; if (ok) shown++;
-    });
+    items.forEach(it => { const ok = b.dataset.f === 'all' || it.dataset.tags.split(' ').includes(b.dataset.f); it.hidden = !ok; if (ok) shown++; });
     document.getElementById('pkg-empty').classList.toggle('show', shown === 0);
   }));
 
-  // Booking checklist, saved in localStorage when the browser allows it
-  const KEY = 'prague-2026-checklist';
-  const note = document.getElementById('save-note');
-  const noSave = () => { note.textContent = '이 브라우저에서는 저장이 안 돼요. 새로고침하면 체크가 사라집니다.'; };
   let store = {};
   try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { noSave(); }
   const boxes = [...document.querySelectorAll('#checks input')];
@@ -514,7 +534,8 @@ footer{color:var(--muted);font-size:12.5px;padding:0 0 40px}
       render();
     });
   });
-  render();
+
+  recalc(); render(); applyMode();
 })();
 </script>
 </body>
